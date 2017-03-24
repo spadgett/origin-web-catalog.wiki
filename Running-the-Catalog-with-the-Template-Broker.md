@@ -81,17 +81,17 @@ You'll need to use `kubectl` or a development web console to add the broker to t
 
 https://gist.github.com/spadgett/5706a3bf284a24775c4b4f35f91b1dcc
 
-### Using `kubectl`
+### Using kubectl
 
 **TODO: provide specific instructions**
 
-If you use `kubectl`, refer to the [service catalog API server walkthrough](https://github.com/kubernetes-incubator/service-catalog/blob/master/docs/v1/api-server-walkthrough.md) for setting it up. The catalog API server should be at `https://apiserver-service-catalog.127.0.0.1.nip.io/`.
+If you use `kubectl`, refer to the [service catalog API server walkthrough](https://github.com/kubernetes-incubator/service-catalog/blob/master/docs/v1/api-server-walkthrough.md) for setting it up. The catalog API server should be at https://apiserver-service-catalog.127.0.0.1.nip.io/
 
 ### Using the web console
 
 If you have a web console development environment, you can add the service catalog as an additional server to `OPENSHIFT_CONFIG` in `config.local.js`.
 
-```
+```js
   additionalServers: [{
     protocol: "https",
     hostPort: "apiserver-service-catalog.127.0.0.1.nip.io",
