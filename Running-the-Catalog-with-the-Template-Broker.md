@@ -35,7 +35,7 @@ Cluster down to edit the config.
 
 ```
 $ oc cluster down
-$ vim ~/openshift.local.config/master/master-cfg.yaml
+$ vim ~/openshift.local.config/master/master-config.yaml
 ```
 
 Add the following line to the bottom of the config:
