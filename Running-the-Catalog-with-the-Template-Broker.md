@@ -2,7 +2,15 @@
 
 You'll need to run with latest `origin/master` to have the template broker. These instructions assume you're using `oc cluster up` and already have `oc` in your `PATH`.
 
-Clone the openshift/origin repository and run the command
+Clone the openshift/origin repository.
+
+```
+$ cd /path/to/clone/to
+$ git clone https://github.com/openshift/origin.git
+$ cd origin
+```
+
+Build the images for cluster up.
 
 ```
 $ make release
@@ -80,7 +88,7 @@ https://gist.github.com/spadgett/5706a3bf284a24775c4b4f35f91b1dcc
 Install Node and Bower if you don't have them (see the console [README](https://github.com/openshift/origin-web-console#contributing) for instructions). Then clone the catalog repository.
 
 ```
-$ cd /path/to/your/git/repositores
+$ cd /path/to/clone/to
 $ git clone https://github.com/openshift/origin-web-catalog.git
 $ cd origin-web-catalog
 ```
