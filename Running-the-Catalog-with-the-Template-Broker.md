@@ -77,11 +77,29 @@ $ oc create -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd
 
 ## Add the template broker to the catalog
 
-**TODO: detailed instructions**
-
-Use `kubectl` or the development web console (if `additionalServers` is set in config.local.js) to add the template broker to the catalog.
+You'll need to use `kubectl` or a development web console to add the broker to the catalog. The broker YAML is here:
 
 https://gist.github.com/spadgett/5706a3bf284a24775c4b4f35f91b1dcc
+
+### Using `kubectl`
+
+**TODO: provide specific instructions**
+
+If you use `kubectl`, refer to the [service catalog API server walkthrough](https://github.com/kubernetes-incubator/service-catalog/blob/master/docs/v1/api-server-walkthrough.md) for setting it up. The catalog API server should be at `https://apiserver-service-catalog.127.0.0.1.nip.io/`.
+
+### Using the web console
+
+If you have a web console development environment, you can add the service catalog as an additional server to `OPENSHIFT_CONFIG` in `config.local.js`.
+
+```
+  additionalServers: [{
+    protocol: "https",
+    hostPort: "apiserver-service-catalog.127.0.0.1.nip.io",
+    prefix: "/apis"
+  }]
+```
+
+Then use Add to Project -> Import YAML to add the broker.
 
 ## Build and run origin-web-catalog
 
