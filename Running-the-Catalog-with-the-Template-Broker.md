@@ -29,7 +29,7 @@ $ mkdir ~/openshift.local.{config,volumes,etcd}
 $ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
 ```
 
-## Edit master-cfg.yaml and cluster roles
+## Edit master-config.yaml and cluster roles
 
 Cluster down to edit the config.
 
