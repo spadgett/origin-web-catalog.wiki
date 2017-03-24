@@ -47,7 +47,7 @@ enableTemplateServiceBroker: true
 Save the file, then cluster up.
 
 ```
-$ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+$ oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
 ```
 
 ### **TEMPORARY HACK: DO NOT DO THIS ON ANY REAL CLUSTER!**
