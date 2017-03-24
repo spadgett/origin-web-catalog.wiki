@@ -72,7 +72,7 @@ $ oc new-project service-catalog
 Deploy the [service catalog template](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd).
 
 ```
-$ oc create -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt
+$ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt | oc create -f -
 ```
 
 When the deployment completes, check that it is running at https://apiserver-service-catalog.127.0.0.1.nip.io/
