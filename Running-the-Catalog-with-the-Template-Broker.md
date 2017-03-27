@@ -75,7 +75,7 @@ Deploy the [service catalog template](https://gist.github.com/jwforres/78d8c2a93
 $ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt | oc create -f -
 ```
 
-When the deployment completes, check that it is running at https://apiserver-service-catalog.127.0.0.1.nip.io/
+When the deployment completes, check that it is running at https://apiserver-service-catalog.127.0.0.1.nip.io/  (https://apiserver-service-catalog.10.245.2.2.nip.io/ if in vagrant, etc. depending on how you are running)
 
 ## Add the template broker to the catalog
 
