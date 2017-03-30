@@ -51,9 +51,11 @@ $ git clone https://github.com/openshift/origin-web-console.git
 $ cd origin-web-console
 ```
 
-Then follow the [contributing](https://github.com/openshift/origin-web-console#contributing) instructions for setting up a development environment. Finally save the following config file in the `app` directory.
+Save the following config file in the `app` directory.
 
 https://gist.github.com/spadgett/359f7cf71b46847006adf7084796734b
+
+Then follow the [contributing](https://github.com/openshift/origin-web-console#contributing) instructions for setting up a development environment. (You should be able to skip the `ruby`, `gem install bundler`, and `go` steps.)
 
 You can start the local console with the command
 
