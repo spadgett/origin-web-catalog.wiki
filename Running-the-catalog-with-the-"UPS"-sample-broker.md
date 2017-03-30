@@ -110,11 +110,17 @@ $ oc new-project ups-broker
 
 Open the [web console](https://localhost:9000) and login as `developer:developer`. Open the ups-broker project. Click "Add to Project", then "Import YAML / JSON". Create the following file.
 
-https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml
+* https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml
 
 When done, click "Continue to overview." Then do the same for the other two files.
 
-https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml
-https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-broker.yaml
+* https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml
+* https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-broker.yaml
 
-Once done, the service catalog should find and load the UPS broker.
+Once done, the service catalog should find and load the UPS broker. You should see user-provided-service under "All" in the catalog app. Create a project to provision it to.
+
+```
+$ oc new-project ups-test
+```
+
+Then you should be able to click ups-provided-service and follow the wizard steps to provision it to the ups-test project.
