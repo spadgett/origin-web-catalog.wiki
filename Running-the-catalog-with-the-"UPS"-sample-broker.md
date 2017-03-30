@@ -9,7 +9,7 @@ https://github.com/openshift/origin/releases/tag/v3.6.0-alpha.0
 You can start a local OpenShift cluster by running `oc cluster up`.
 
 ```
-$ oc cluster up --version=latest
+$ oc cluster up --version=v3.6.0-alpha.0
 ```
 
 Open https://127.0.0.1:8443/console in your browser to accept the certificate.
