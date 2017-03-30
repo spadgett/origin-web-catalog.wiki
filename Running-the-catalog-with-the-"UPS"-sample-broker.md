@@ -125,4 +125,4 @@ Once done, the service catalog should find and load the UPS broker. You should s
 $ oc new-project ups-test
 ```
 
-Then you should be able to click ups-provided-service and follow the wizard steps to provision it to the ups-test project.
+Then you should be able to find ups-provided-service in your running [catalog app](https://localhost:9001) and follow the wizard steps to provision it to the ups-test project.
