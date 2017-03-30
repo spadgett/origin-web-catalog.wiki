@@ -81,7 +81,7 @@ $ npm install
 $ bower install
 ```
 
-Add localhost:9001 to list of whitelisted OAuth redirect URLs.
+Add localhost:9001 to the list of whitelisted OAuth redirect URLs.
 
 ```
 $ oc login -u system:admin
