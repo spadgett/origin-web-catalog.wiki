@@ -27,11 +27,11 @@ $ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31dd
 
 Open https://apiserver-service-catalog.127.0.0.1.nip.io/ in your browser to verify the catalog is running and accept the certificate. It might take a little bit for the image to pull and the catalog to start. You can check status with
 
-**NOTE:** If you don't accept the service catalog certificate, it can cause a redirect loop on login.
-
 ```
 $ oc status
 ```
+
+**NOTE:** If you don't accept the service catalog certificate, it can cause a redirect loop on login below.
 
 You'll also need to give the service account additional authorities for now, which you need to do as `system:admin`.
 
