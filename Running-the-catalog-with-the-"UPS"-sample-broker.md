@@ -14,6 +14,8 @@ $ oc cluster up --version=v3.6.0-alpha.0
 
 Open https://127.0.0.1:8443/console in your browser to accept the certificate.
 
+**NOTE:** If not running cluster up, or if cluster up does not report console URL https://127.0.0.1:8443/console, some of the URLs and values in the config files below will need to be changed for your environment.
+
 ## Add the service catalog template
 
 Create a project for the service catalog and deploy the template.
@@ -24,6 +26,8 @@ $ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31dd
 ```
 
 Open https://apiserver-service-catalog.127.0.0.1.nip.io/ in your browser to verify the catalog is running and accept the certificate. It might take a little bit for the image to pull and the catalog to start. You can check status with
+
+**NOTE:** If you don't accept the service catalog certificate, it can cause a redirect loop on login.
 
 ```
 $ oc status
