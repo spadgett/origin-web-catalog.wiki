@@ -22,7 +22,7 @@ Create a project for the service catalog and deploy the template.
 
 ```
 $ oc new-project service-catalog
-$ oc process -f https://gist.githubusercontent.com/rhamilto/9a7c1b5453b8ea95b1e499ca7020b9e5/raw/2196a6f222a04253fc167d3dd19c6d297ae98358/gistfile1.txt | oc create -f -
+$ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/f1844810d036e132304ab82765ca253130cdbd54/gistfile1.txt | oc create -f -
 ```
 
 Open https://apiserver-service-catalog.127.0.0.1.nip.io/ in your browser to verify the catalog is running and accept the certificate. It might take a little bit for the image to pull and the catalog to start. You can check status with
