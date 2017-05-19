@@ -1,32 +1,8 @@
 ## Build and run origin
 
-You'll need to run with latest `origin/master` to have the template broker. These instructions assume you're using `oc cluster up` and already have `oc` in your `PATH`.
-
-Clone the openshift/origin repository.
-
+You'll need to run with latest `origin/master` to have the template broker. These instructions assume you're using `oc cluster up`.
 ```
-$ cd /path/to/clone/to
-$ git clone https://github.com/openshift/origin.git
-$ cd origin
-```
-
-Build the images for cluster up.
-
-```
-$ make release
-```
-
-If using a Mac, this has to be
-
-```
-$ WARN=1 make release
-```
-
-Cluster up to create the initial config.
-
-```
-$ mkdir ~/openshift.local.{config,volumes,etcd}
-$ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+$ oc cluster up --version=latest --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd
 ```
 
 ## Edit master-config.yaml and cluster roles
@@ -44,10 +20,10 @@ Add the following line to the bottom of the config:
 enableTemplateServiceBroker: true
 ```
 
-Save the file, then cluster up.
+Save the file, then cluster up. Don't forget to add `--use-existing-config`.
 
 ```
-$ oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+$ oc cluster up --version=latest --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd
 ```
 
 ### **TEMPORARY HACK: DO NOT DO THIS ON ANY REAL CLUSTER!**
@@ -69,11 +45,7 @@ $ oc login -u developer -p developer
 $ oc new-project service-catalog
 ```
 
-Deploy the [service catalog template](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd).
-
-```
-$ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt | oc create -f -
-```
+Instantiate the [service catalog template](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd).
 
 When the deployment completes, check that it is running at https://apiserver-service-catalog.127.0.0.1.nip.io/  
 
