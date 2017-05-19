@@ -1,15 +1,9 @@
-## Download oc
-
-These instructions assume you have the `oc` command. You can download the client tools package for your platform for the v3.6.0-alpha.0 release here:
-
-https://github.com/openshift/origin/releases/tag/v3.6.0-alpha.0
-
 ## Run cluster up
 
-You can start a local OpenShift cluster by running `oc cluster up`.
+You can start a local OpenShift cluster by running `oc cluster up`. Make sure you have the latest `oc` binary.
 
 ```
-$ oc cluster up --version=v3.6.0-alpha.0
+$ oc cluster up --version=latest
 ```
 
 Open https://127.0.0.1:8443/console in your browser to accept the certificate.
@@ -18,12 +12,9 @@ Open https://127.0.0.1:8443/console in your browser to accept the certificate.
 
 ## Add the service catalog template
 
-Create a project for the service catalog and deploy the template.
+Create a project for the service catalog and instantiate the following template:
 
-```
-$ oc new-project service-catalog
-$ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/f1844810d036e132304ab82765ca253130cdbd54/gistfile1.txt | oc create -f -
-```
+https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd
 
 Open https://apiserver-service-catalog.127.0.0.1.nip.io/ in your browser to verify the catalog is running and accept the certificate. It might take a little bit for the image to pull and the catalog to start. You can check status with
 
@@ -81,7 +72,7 @@ $ oc new-project ups-broker
 
 Open the [web console](https://localhost:9000) and login as `developer:developer`. Open the ups-broker project. Click "Add to Project", then "Import YAML / JSON". Create the following file.
 
-* https://gist.githubusercontent.com/spadgett/9493aa1d8abf801594a1373ed4eea48b/raw/daf6c98bb29c98d372fc153c86ed2fdfe1686fea/ups-broker-template.yaml
+https://gist.github.com/spadgett/9493aa1d8abf801594a1373ed4eea48b
 
 ```
 $ oc new-project ups-test
