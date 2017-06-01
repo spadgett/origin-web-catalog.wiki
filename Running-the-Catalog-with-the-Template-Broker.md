@@ -17,7 +17,9 @@ $ vim ~/openshift.local.config/master/master-config.yaml
 Add the following line to the bottom of the config:
 
 ```yaml
-enableTemplateServiceBroker: true
+templateServiceBrokerConfig:
+  templateNamespaces:
+    - openshift
 ```
 
 Save the file, then cluster up. Don't forget to add `--use-existing-config`.
