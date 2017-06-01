@@ -14,12 +14,12 @@ $ oc cluster down
 $ vim ~/openshift.local.config/master/master-config.yaml
 ```
 
-Add the following line to the bottom of the config:
+Edit the templateServiceBrokerConfig to be:
 
 ```yaml
 templateServiceBrokerConfig:
   templateNamespaces:
-    - openshift
+  - openshift
 ```
 
 Save the file, then cluster up. Don't forget to add `--use-existing-config`.
@@ -35,7 +35,7 @@ Allow `system:unauthenticated` access to the template broker.
 ```
 $ oc login -u system:admin
 $ oc adm policy reconcile-cluster-roles --confirm
-$ oc adm policy add-cluster-role-to-group templateservicebroker-client system:unauthenticated
+$ oc adm policy add-cluster-role-to-group system:openshift:templateservicebroker-client system:unauthenticated
 ```
 
 ## Run the service catalog
