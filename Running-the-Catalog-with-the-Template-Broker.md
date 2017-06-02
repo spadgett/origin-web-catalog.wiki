@@ -30,12 +30,12 @@ $ oc cluster up --version=latest --use-existing-config --host-config-dir=$HOME/o
 
 ### **TEMPORARY HACK: DO NOT DO THIS ON ANY REAL CLUSTER!**
 
-Allow `system:unauthenticated` access to the template broker.
+Allow `system:anonymous` access to the template broker.
 
 ```
 $ oc login -u system:admin
 $ oc adm policy reconcile-cluster-roles --confirm
-$ oc adm policy add-cluster-role-to-group system:openshift:templateservicebroker-client system:unauthenticated
+$ oc adm policy add-cluster-role-to-user system:openshift:templateservicebroker-client system:anonymous
 ```
 
 ## Run the service catalog
