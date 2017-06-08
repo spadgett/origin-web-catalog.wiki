@@ -51,6 +51,15 @@ Instantiate the [service catalog template](https://gist.github.com/jwforres/78d8
 
 When the deployment completes, check that it is running at https://apiserver-service-catalog.127.0.0.1.nip.io/  
 
+**NOTE:** If you don't accept the service catalog certificate, it can cause a redirect loop on login below.
+
+You'll also need to give the service account additional authorities for now, which you need to do as `system:admin`.
+
+```
+$ oc login -u system:admin
+$ oc adm policy add-cluster-role-to-user admin system:serviceaccount:service-catalog:default
+```
+
 ## Add the template broker to the catalog
 
 You'll need to use `kubectl` or a development web console to add the broker to the catalog. The broker YAML is here:
