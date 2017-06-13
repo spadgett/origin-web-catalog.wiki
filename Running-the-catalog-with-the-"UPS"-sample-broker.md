@@ -28,7 +28,7 @@ You'll also need to give the service account additional authorities for now, whi
 
 ```
 $ oc login -u system:admin
-$ oc adm policy add-cluster-role-to-user admin system:serviceaccount:service-catalog:default
+$ oc adm policy add-cluster-role-to-user cluster-admin system:serviceaccount:service-catalog:default
 ```
 
 When done, log back in as user `developer`.
