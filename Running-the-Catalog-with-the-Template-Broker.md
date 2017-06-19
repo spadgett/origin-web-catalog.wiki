@@ -1,3 +1,15 @@
+# NOTE: cluster up now has built in support for enabling the service catalog and template broker!
+
+Build the latest `oc`, then run
+
+```
+$ oc cluster up --service-catalog=true --version=latest
+```
+
+Run the policy command it prints out to enable the template broker, but read the WARNING also.
+
+# Old Instructions Below (No Longer Necessary)
+
 ## Build and run origin
 
 You'll need to run with latest `origin/master` to have the template broker. These instructions assume you're using `oc cluster up`.
